@@ -22,9 +22,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../style.css?v=20261210" />
+  <link rel="stylesheet" href="../style.css?v=20261210w" />
 </head>
-<body>
+<body class="ws-page">
 
 <!-- ===== 상단 ===== -->
 <nav class="sub-nav">
@@ -36,123 +36,233 @@
   </div>
 </nav>
 
-<main class="sub-main">
+<!-- 일러스트 (실물 사진이 오면 .ws-media 안을 <img>로 교체) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="ill-hoodie" viewBox="0 0 120 120">
+      <path d="M44 28C40 29 32 31 28 34L14 72l12 5 8-19v44h52V58l8 19 12-5-14-38c-4-3-12-5-16-6Z" fill="var(--g)" stroke="rgba(0,0,0,.28)" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M44 28c0-12 8-18 16-18s16 6 16 18c-4 8-10 12-16 12s-12-4-16-12Z" fill="var(--g)" stroke="rgba(0,0,0,.28)" stroke-width="1.2"/>
+      <path d="M44 28c4 8 10 12 16 12s12-4 16-12" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1.2"/>
+      <path d="M60 40v62" stroke="rgba(255,255,255,.55)" stroke-width="1.4"/>
+      <path d="M55 40v12M65 40v12" stroke="var(--gi)" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M42 80l7 16M78 80l-7 16M34 96h52M14 72l12 5M106 72l-12 5" fill="none" stroke="rgba(0,0,0,.2)" stroke-width="1.2"/>
+      <text x="73" y="58" font-size="6" font-weight="700" fill="var(--gi)" font-family="sans-serif" text-anchor="middle">YUZ</text>
+    </symbol>
+    <symbol id="ill-sweat" viewBox="0 0 120 120">
+      <path d="M48 26C40 27 32 30 28 34L14 72l12 5 8-19v44h52V58l8 19 12-5-14-38c-4-4-12-7-20-8-4 6-20 6-24 0Z" fill="var(--g)" stroke="rgba(0,0,0,.28)" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M48 26c4 7 20 7 24 0M34 96h52M14 72l12 5M106 72l-12 5" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1.4"/>
+      <text x="60" y="56" font-size="7.5" font-weight="700" fill="var(--gi)" font-family="sans-serif" text-anchor="middle" letter-spacing=".5">TEAM YUZ</text>
+    </symbol>
+    <symbol id="ill-diary" viewBox="0 0 120 120">
+      <rect x="30" y="14" width="62" height="90" rx="4" fill="rgba(0,0,0,.12)" transform="translate(3 3)"/>
+      <rect x="30" y="14" width="62" height="90" rx="4" fill="var(--g)"/>
+      <rect x="30" y="14" width="9" height="90" rx="3" fill="rgba(0,0,0,.14)"/>
+      <rect x="81" y="14" width="4" height="90" fill="rgba(0,0,0,.18)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="sub-main ws">
   <div class="container">
 
-    <div class="wg-intro">
-      <span class="gso-tag">WINTER GOODS · 오픈 예정</span>
-      <h1 class="wg-title">팀 유즈 겨울 굿즈</h1>
-      <p class="wg-open-soon" data-open-soon>곧 오픈해요! 오픈 시간은 인스타그램 <a href="https://instagram.com/team_yuz_" target="_blank" rel="noopener">@team_yuz_</a>에서 알려드릴게요.</p>
-      <p class="wg-lead">1차 판매가로 준비했어요. 주문 확인 후 하나씩 제작해서 보내드리기 때문에<br><strong>받아보시기까지 약 1~2주</strong> 걸릴 수 있어요.</p>
-      <ol class="wg-steps">
-        <li><span>1</span>주문서 작성<br><small>성함 · 휴대폰 · 주소</small></li>
-        <li><span>2</span>페이앱 결제<br><small>네이버·카카오·토스페이 · 카드</small></li>
-        <li><span>3</span>제작 후 발송<br><small>약 1~2주</small></li>
-      </ol>
-      <nav class="wg-jump">
-        <a href="#hoodie">후드집업</a><a href="#sweat">맨투맨</a><a href="#weekly">위클리</a><a href="#monthly">먼슬리</a><a href="bag.html">짐색</a><a href="#sets">세트</a>
-      </nav>
+    <!-- ===== 상단 요약 ===== -->
+    <header class="ws-hero">
+      <span class="ws-eyebrow"><i class="ws-dot"></i><span data-ws-state>오픈 예정</span></span>
+      <h1 class="ws-title">팀 유즈 겨울 굿즈</h1>
+      <p class="ws-lead">후드집업 · 맨투맨 · 2027 다이어리 · 짐색<br>오픈 시간은 인스타그램 <a href="https://instagram.com/team_yuz_" target="_blank" rel="noopener">@team_yuz_</a>에서 알려드려요.</p>
+      <ul class="ws-facts">
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62L18.3 8.38A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></svg><span><strong>배송비 3,500원</strong>여러 개도 한 번만</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span><strong>약 1~2주</strong>주문 후 제작</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect width="20" height="14" x="2" y="5" rx="2"/><path d="M2 10h20"/></svg><span><strong>간편결제</strong>네이버·카카오·토스</span></li>
+      </ul>
+    </header>
+
+    <!-- ===== 카테고리 ===== -->
+    <nav class="ws-tabs" aria-label="상품 분류">
+      <button type="button" class="ws-tab is-on" data-ws-filter="all">전체 <span>5</span></button>
+      <button type="button" class="ws-tab" data-ws-filter="wear">의류 <span>2</span></button>
+      <button type="button" class="ws-tab" data-ws-filter="diary">다이어리 <span>2</span></button>
+      <button type="button" class="ws-tab" data-ws-filter="bag">짐색 <span>1</span></button>
+      <a class="ws-tab" href="#sets">세트 <span>3</span></a>
+    </nav>
+
+    <!-- ===== 상품 목록 ===== -->
+    <div class="ws-grid">
+
+      <article class="ws-card" id="hoodie" data-ws-cat="wear">
+        <div class="ws-media" style="--g:#4E3A2E;--gi:#fff">
+          <svg class="ws-ill" aria-hidden="true"><use href="#ill-hoodie"/></svg>
+          <span class="ws-tag">NEW</span>
+        </div>
+        <div class="ws-body">
+          <h2 class="ws-name">로고 기모 후드집업</h2>
+          <p class="ws-price">48,000<span>원</span></p>
+          <div class="ws-swatches" role="radiogroup" aria-label="색상 미리 보기">
+            <button type="button" class="ws-sw" style="--c:#222" data-g="#2A2A2A" data-gi="#fff" aria-label="블랙"></button>
+            <button type="button" class="ws-sw" style="--c:#B8B8B4" data-g="#BDBDB9" data-gi="#1A3A5C" aria-label="모쿠그레이"></button>
+            <button type="button" class="ws-sw is-on" style="--c:#4E3A2E" data-g="#4E3A2E" data-gi="#fff" aria-label="다크브라운"></button>
+            <span class="ws-sw-name">다크브라운</span>
+          </div>
+          <ul class="ws-meta">
+            <li>S ~ 4XL · 오버핏 기모</li>
+            <li>가슴 · 등 · 소매 3곳 프린팅</li>
+            <li class="ws-out">블랙 M · L 품절</li>
+          </ul>
+          <a class="ws-link" href="#size">사이즈표 보기</a>
+          <button type="button" class="btn btn-primary ws-buy" data-order="hoodie">주문하기</button>
+        </div>
+      </article>
+
+      <article class="ws-card" id="sweat" data-ws-cat="wear">
+        <div class="ws-media" style="--g:#1E2B47;--gi:#fff">
+          <svg class="ws-ill" aria-hidden="true"><use href="#ill-sweat"/></svg>
+          <span class="ws-tag">NEW</span>
+        </div>
+        <div class="ws-body">
+          <h2 class="ws-name">로고 기모 맨투맨</h2>
+          <p class="ws-price">39,000<span>원</span></p>
+          <div class="ws-swatches" role="radiogroup" aria-label="색상 미리 보기">
+            <button type="button" class="ws-sw is-on" style="--c:#1E2B47" data-g="#1E2B47" data-gi="#fff" aria-label="네이비"></button>
+            <button type="button" class="ws-sw" style="--c:#B8B8B4" data-g="#BDBDB9" data-gi="#1A3A5C" aria-label="모쿠그레이"></button>
+            <span class="ws-sw-name">네이비</span>
+          </div>
+          <ul class="ws-meta">
+            <li>S ~ 4XL · 오버핏 기모</li>
+            <li>앞면 · 뒷목 · 소매 3곳 프린팅</li>
+          </ul>
+          <a class="ws-link" href="#size">사이즈표 보기</a>
+          <button type="button" class="btn btn-primary ws-buy" data-order="sweat">주문하기</button>
+        </div>
+      </article>
+
+      <article class="ws-card" id="weekly" data-ws-cat="diary">
+        <div class="ws-media" style="--g:#A9C4DE">
+          <svg class="ws-ill" aria-hidden="true"><use href="#ill-diary"/><text x="63" y="52" font-size="6.2" font-weight="700" fill="#1A3A5C" font-family="sans-serif" text-anchor="middle" letter-spacing=".4">GOOD DAYS</text><text x="63" y="60" font-size="6.2" font-weight="700" fill="#1A3A5C" font-family="sans-serif" text-anchor="middle" letter-spacing=".4">AHEAD</text><text x="63" y="92" font-size="5" fill="#1A3A5C" font-family="sans-serif" text-anchor="middle">2027 WEEKLY</text></svg>
+          <span class="ws-tag">NEW</span>
+        </div>
+        <div class="ws-body">
+          <h2 class="ws-name">2027 위클리 다이어리</h2>
+          <p class="ws-price">24,000<span>원</span></p>
+          <div class="ws-swatches"><span class="ws-sw is-on is-static" style="--c:#A9C4DE"></span><span class="ws-sw-name">밀키블루</span></div>
+          <ul class="ws-meta">
+            <li>한 주씩 쓰는 주간 다이어리</li>
+            <li>하드커버 · 밴드 고정</li>
+          </ul>
+          <button type="button" class="btn btn-primary ws-buy" data-order="weekly">주문하기</button>
+        </div>
+      </article>
+
+      <article class="ws-card" id="monthly" data-ws-cat="diary">
+        <div class="ws-media" style="--g:#0F4C81">
+          <svg class="ws-ill" aria-hidden="true"><use href="#ill-diary"/><text x="63" y="56" font-size="11" font-weight="700" fill="#fff" font-family="sans-serif" text-anchor="middle">yuz</text><text x="63" y="68" font-size="7" fill="#fff" font-family="sans-serif" text-anchor="middle" letter-spacing="1">2027</text><text x="63" y="92" font-size="5" fill="rgba(255,255,255,.8)" font-family="sans-serif" text-anchor="middle">MONTHLY</text></svg>
+          <span class="ws-tag">NEW</span>
+        </div>
+        <div class="ws-body">
+          <h2 class="ws-name">2027 먼슬리 다이어리</h2>
+          <p class="ws-price">22,000<span>원</span></p>
+          <div class="ws-swatches"><span class="ws-sw is-on is-static" style="--c:#0F4C81"></span><span class="ws-sw-name">클래식 블루</span></div>
+          <ul class="ws-meta">
+            <li>한 달씩 쓰는 월간 다이어리</li>
+            <li>yuz 2027 클래식 블루 표지</li>
+          </ul>
+          <button type="button" class="btn btn-primary ws-buy" data-order="monthly">주문하기</button>
+        </div>
+      </article>
+
+      <article class="ws-card" id="bag" data-ws-cat="bag">
+        <div class="ws-media ws-media--photo">
+          <img src="../images/goods/bag-1.jpg" alt="TEAM YUZ 로고 짐색" loading="lazy" />
+          <span class="ws-tag ws-tag--re">재오픈</span>
+        </div>
+        <div class="ws-body">
+          <h2 class="ws-name">로고 짐색</h2>
+          <p class="ws-price">19,000<span>원</span></p>
+          <div class="ws-swatches"><span class="ws-sw is-on is-static" style="--c:#fff"></span><span class="ws-sw-name">화이트 · 블랙 끈</span></div>
+          <ul class="ws-meta">
+            <li>1차 완판 후 다시 열어요</li>
+            <li>약 35 × 42cm · 생활방수</li>
+          </ul>
+          <a class="ws-link" href="bag.html">상품 정보 자세히</a>
+          <button type="button" class="btn btn-primary ws-buy" data-order="bag">주문하기</button>
+        </div>
+      </article>
+
     </div>
+    <p class="ws-ill-note">의류 · 다이어리 이미지는 색상을 보여드리기 위한 일러스트예요. 실물 사진은 곧 올릴게요.</p>
 
-    <section class="goods-detail wg-item" id="hoodie">
-      <div class="goods-gallery">
-        <div class="goods-gallery-main wg-media"><div class="wg-ph">상품 사진<br>준비 중</div></div>
-        
-        
+    <!-- ===== 세트 ===== -->
+    <section class="ws-sec" id="sets">
+      <div class="ws-sec-head">
+        <h2 class="ws-sec-title">세트로 담기</h2>
+        <p class="ws-sec-sub">같이 사면 배송비는 한 번만 내요.</p>
       </div>
-      <div class="goods-hero-info">
-        <div class="goods-badges"><span class="goods-badge">NEW</span><span class="goods-badge limited">1차 판매가</span></div>
-        <h2 class="goods-name">TEAM YUZ 로고 기모 후드집업</h2>
-        <p class="goods-sub">블랙 · 모쿠그레이 · 다크브라운 / S ~ 4XL</p>
-        <div class="goods-price">48,000<span>원</span></div>
-        <p class="goods-price-sub">배송비 3,500원 별도 · 여러 개여도 한 번만</p>
-        <ul class="goods-points"><li>프린트스타 <strong>오버핏 기모</strong> 후드집업</li><li>가슴 · 등 · 소매 <strong>3곳 프린팅</strong></li><li><strong>블랙 M · L 품절</strong></li><li>2벌 이상은 벌마다 색상 · 사이즈를 따로 고를 수 있어요</li></ul>
-        <div class="doc-table-wrap"><table class="doc-table price-table"><thead><tr><th>수량</th><th>결제 금액</th></tr></thead><tbody><tr><th>1벌</th><td>51,500원</td></tr><tr><th>2벌</th><td>99,500원</td></tr><tr><th>3벌</th><td>147,500원</td></tr></tbody></table></div>
-        <details class="wg-size"><summary>사이즈표 보기 (cm)</summary>
-          <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>사이즈</th><th>총장</th><th>어깨</th><th>가슴단면</th><th>소매기장</th></tr></thead><tbody><tr><th>S</th><td>64</td><td>45</td><td>52</td><td>59</td></tr><tr><th>M</th><td>67</td><td>48</td><td>55</td><td>60</td></tr><tr><th>L</th><td>70</td><td>51</td><td>58</td><td>61</td></tr><tr><th>XL</th><td>73</td><td>54</td><td>62</td><td>62</td></tr><tr><th>2XL</th><td>76</td><td>56</td><td>66</td><td>62</td></tr><tr><th>3XL</th><td>76</td><td>58</td><td>70</td><td>62</td></tr><tr><th>4XL</th><td>76</td><td>60</td><td>74</td><td>62</td></tr></tbody></table></div>
-          <p class="wg-size-note">모델 기준: 162cm 여성 S · 178cm 남성 XL 착용<br>재는 방법에 따라 1~2cm 차이가 있을 수 있어요.</p></details>
-        <div class="goods-actions"><button type="button" class="btn btn-primary btn-buy" data-order="hoodie">주문서 작성하기</button></div>
-      </div>
-    </section>
-    <section class="goods-detail wg-item" id="sweat">
-      <div class="goods-gallery">
-        <div class="goods-gallery-main wg-media"><div class="wg-ph">상품 사진<br>준비 중</div></div>
-        
-      </div>
-      <div class="goods-hero-info">
-        <div class="goods-badges"><span class="goods-badge">NEW</span><span class="goods-badge limited">1차 판매가</span></div>
-        <h2 class="goods-name">TEAM YUZ 로고 기모 맨투맨</h2>
-        <p class="goods-sub">네이비 · 모쿠그레이(밝은 회색) / S ~ 4XL</p>
-        <div class="goods-price">39,000<span>원</span></div>
-        <p class="goods-price-sub">배송비 3,500원 별도 · 여러 개여도 한 번만</p>
-        <ul class="goods-points"><li>프린트스타 <strong>오버핏 기모</strong> 맨투맨</li><li>앞면 · 뒷목 · 소매 <strong>3곳 프린팅</strong></li></ul>
-        <div class="doc-table-wrap"><table class="doc-table price-table"><thead><tr><th>수량</th><th>결제 금액</th></tr></thead><tbody><tr><th>1벌</th><td>42,500원</td></tr><tr><th>2벌</th><td>81,500원</td></tr><tr><th>3벌</th><td>120,500원</td></tr></tbody></table></div>
-        <details class="wg-size"><summary>사이즈표 보기 (cm)</summary>
-          <div class="doc-table-wrap"><table class="doc-table"><thead><tr><th>사이즈</th><th>총장</th><th>어깨</th><th>가슴단면</th><th>소매기장</th></tr></thead><tbody><tr><th>S</th><td>64</td><td>45</td><td>52</td><td>59</td></tr><tr><th>M</th><td>67</td><td>48</td><td>55</td><td>60</td></tr><tr><th>L</th><td>70</td><td>51</td><td>58</td><td>61</td></tr><tr><th>XL</th><td>73</td><td>54</td><td>62</td><td>62</td></tr><tr><th>2XL</th><td>76</td><td>56</td><td>66</td><td>62</td></tr><tr><th>3XL</th><td>76</td><td>58</td><td>70</td><td>62</td></tr><tr><th>4XL</th><td>76</td><td>60</td><td>74</td><td>62</td></tr></tbody></table></div>
-          <p class="wg-size-note">모델 기준: 162cm 여성 S · 182cm 남성 L 착용<br>재는 방법에 따라 1~2cm 차이가 있을 수 있어요.</p></details>
-        <div class="goods-actions"><button type="button" class="btn btn-primary btn-buy" data-order="sweat">주문서 작성하기</button></div>
-      </div>
-    </section>
-    <section class="goods-detail wg-item" id="weekly">
-      <div class="goods-gallery">
-        <div class="goods-gallery-main wg-media"><div class="wg-ph">상품 사진<br>준비 중</div></div>
-      </div>
-      <div class="goods-hero-info">
-        <div class="goods-badges"><span class="goods-badge">NEW</span><span class="goods-badge limited">1차 판매가</span></div>
-        <h2 class="goods-name">2027 TEAM YUZ 위클리 다이어리</h2>
-        <p class="goods-sub">밀키블루 표지 · GOOD DAYS AHEAD</p>
-        <div class="goods-price">24,000<span>원</span></div>
-        <p class="goods-price-sub">배송비 3,500원 별도 · 여러 개여도 한 번만</p>
-        <ul class="goods-points"><li>한 주씩 쓰는 <strong>위클리(주간)</strong> 다이어리</li><li>밀키블루 하드커버 · 밴드 고정</li></ul>
-        <div class="doc-table-wrap"><table class="doc-table price-table"><thead><tr><th>수량</th><th>결제 금액</th></tr></thead><tbody><tr><th>1권</th><td>27,500원</td></tr><tr><th>2권</th><td>51,500원</td></tr><tr><th>3권</th><td>75,500원</td></tr></tbody></table></div>
-        <div class="goods-actions"><button type="button" class="btn btn-primary btn-buy" data-order="weekly">주문서 작성하기</button></div>
-      </div>
-    </section>
-    <section class="goods-detail wg-item" id="monthly">
-      <div class="goods-gallery">
-        <div class="goods-gallery-main wg-media"><div class="wg-ph">상품 사진<br>준비 중</div></div>
-        
-        
-      </div>
-      <div class="goods-hero-info">
-        <div class="goods-badges"><span class="goods-badge">NEW</span><span class="goods-badge limited">1차 판매가</span></div>
-        <h2 class="goods-name">2027 TEAM YUZ 먼슬리 다이어리</h2>
-        <p class="goods-sub">클래식 블루 표지 · yuz 2027</p>
-        <div class="goods-price">22,000<span>원</span></div>
-        <p class="goods-price-sub">배송비 3,500원 별도 · 여러 개여도 한 번만</p>
-        <ul class="goods-points"><li>한 달씩 쓰는 <strong>먼슬리(월간)</strong> 다이어리</li><li>클래식 블루 표지</li></ul>
-        <div class="doc-table-wrap"><table class="doc-table price-table"><thead><tr><th>수량</th><th>결제 금액</th></tr></thead><tbody><tr><th>1권</th><td>25,500원</td></tr><tr><th>2권</th><td>47,500원</td></tr><tr><th>3권</th><td>69,500원</td></tr></tbody></table></div>
-        <div class="goods-actions"><button type="button" class="btn btn-primary btn-buy" data-order="monthly">주문서 작성하기</button></div>
-      </div>
-    </section>
-
-    <section class="goods-sec" id="sets">
-      <h2 class="goods-sec-title">세트로 사면 배송비 한 번</h2>
-      <div class="wg-sets">
-        <div class="wg-set">
-          <strong>후드집업 + 짐색</strong>
-          <p>48,000원 + 19,000원 + 배송비 3,500원</p>
-          <div class="goods-price">70,500<span>원</span></div>
-          <button type="button" class="btn btn-primary btn-buy" data-order="hoodieSet">세트 주문서 작성하기</button>
+      <div class="ws-sets">
+        <div class="ws-set">
+          <div class="ws-set-items">
+            <span class="ws-set-ico" style="--g:#4E3A2E;--gi:#fff"><svg aria-hidden="true"><use href="#ill-hoodie"/></svg></span>
+            <b>+</b>
+            <span class="ws-set-ico ws-set-ico--photo"><img src="../images/goods/bag-1.jpg" alt="" loading="lazy" /></span>
+          </div>
+          <strong class="ws-set-name">후드집업 + 짐색</strong>
+          <p class="ws-set-calc">48,000 + 19,000 + 배송비 3,500</p>
+          <p class="ws-price">70,500<span>원</span></p>
+          <button type="button" class="btn btn-primary ws-buy" data-order="hoodieSet">세트 주문하기</button>
         </div>
-        <div class="wg-set">
-          <strong>후드집업 + 맨투맨</strong>
-          <p>48,000원 + 39,000원 + 배송비 3,500원</p>
-          <div class="goods-price">90,500<span>원</span></div>
-          <button type="button" class="btn btn-primary btn-buy" data-order="sweatSet">세트 주문서 작성하기</button>
+        <div class="ws-set">
+          <div class="ws-set-items">
+            <span class="ws-set-ico" style="--g:#4E3A2E;--gi:#fff"><svg aria-hidden="true"><use href="#ill-hoodie"/></svg></span>
+            <b>+</b>
+            <span class="ws-set-ico" style="--g:#1E2B47;--gi:#fff"><svg aria-hidden="true"><use href="#ill-sweat"/></svg></span>
+          </div>
+          <strong class="ws-set-name">후드집업 + 맨투맨</strong>
+          <p class="ws-set-calc">48,000 + 39,000 + 배송비 3,500</p>
+          <p class="ws-price">90,500<span>원</span></p>
+          <button type="button" class="btn btn-primary ws-buy" data-order="sweatSet">세트 주문하기</button>
         </div>
-        <div class="wg-set">
-          <strong>다이어리 세트 (위클리 + 먼슬리)</strong>
-          <p>24,000원 + 22,000원 + 배송비 3,500원</p>
-          <div class="goods-price">49,500<span>원</span></div>
-          <button type="button" class="btn btn-primary btn-buy" data-order="diarySet">세트 주문서 작성하기</button>
+        <div class="ws-set">
+          <div class="ws-set-items">
+            <span class="ws-set-ico" style="--g:#A9C4DE"><svg aria-hidden="true"><use href="#ill-diary"/></svg></span>
+            <b>+</b>
+            <span class="ws-set-ico" style="--g:#0F4C81"><svg aria-hidden="true"><use href="#ill-diary"/></svg></span>
+          </div>
+          <strong class="ws-set-name">다이어리 세트 <small>위클리 + 먼슬리</small></strong>
+          <p class="ws-set-calc">24,000 + 22,000 + 배송비 3,500</p>
+          <p class="ws-price">49,500<span>원</span></p>
+          <button type="button" class="btn btn-primary ws-buy" data-order="diarySet">세트 주문하기</button>
         </div>
       </div>
-      <p class="wg-refund">다른 굿즈를 <strong>따로따로 결제</strong>하셨다면, 두 번째 결제부터 배송비 3,500원을 환불해 드려요.</p>
+      <p class="ws-refund">다른 굿즈를 <strong>따로따로 결제</strong>하셨다면, 두 번째 결제부터 배송비 3,500원을 환불해 드려요.</p>
     </section>
 
-    <section class="goods-sec">
-      <h2 class="goods-sec-title">배송 · 교환 · 환불 안내</h2>
+    <!-- ===== 주문 방법 ===== -->
+    <section class="ws-sec">
+      <div class="ws-sec-head"><h2 class="ws-sec-title">주문은 이렇게</h2></div>
+      <ol class="ws-steps">
+        <li><span>1</span><div><strong>주문서 작성</strong><small>성함 · 휴대폰 · 주소 · 옵션</small></div></li>
+        <li><span>2</span><div><strong>페이앱 결제</strong><small>안내대로 주소 · 메모 붙여넣기</small></div></li>
+        <li><span>3</span><div><strong>제작 후 발송</strong><small>받아보시기까지 약 1~2주</small></div></li>
+      </ol>
+    </section>
+
+    <!-- ===== 사이즈 ===== -->
+    <section class="ws-sec" id="size">
+      <div class="ws-sec-head">
+        <h2 class="ws-sec-title">사이즈 가이드</h2>
+        <p class="ws-sec-sub">후드집업 · 맨투맨 공통 (cm) · 재는 방법에 따라 1~2cm 차이가 있을 수 있어요.</p>
+      </div>
+      <div class="doc-table-wrap ws-size">
+        <table class="doc-table"><thead><tr><th>사이즈</th><th>총장</th><th>어깨</th><th>가슴단면</th><th>소매</th></tr></thead><tbody><tr><th>S</th><td>64</td><td>45</td><td>52</td><td>59</td></tr><tr><th>M</th><td>67</td><td>48</td><td>55</td><td>60</td></tr><tr><th>L</th><td>70</td><td>51</td><td>58</td><td>61</td></tr><tr><th>XL</th><td>73</td><td>54</td><td>62</td><td>62</td></tr><tr><th>2XL</th><td>76</td><td>56</td><td>66</td><td>62</td></tr><tr><th>3XL</th><td>76</td><td>58</td><td>70</td><td>62</td></tr><tr><th>4XL</th><td>76</td><td>60</td><td>74</td><td>62</td></tr></tbody></table>
+      </div>
+      <ul class="ws-fit">
+        <li><strong>후드집업</strong>162cm 여성 S · 178cm 남성 XL 착용</li>
+        <li><strong>맨투맨</strong>162cm 여성 S · 182cm 남성 L 착용</li>
+        <li>2벌 이상 주문하면 벌마다 색상 · 사이즈를 따로 고를 수 있어요.</li>
+      </ul>
+    </section>
+
+    <!-- ===== 배송 · 교환 · 환불 ===== -->
+    <section class="ws-sec">
+      <div class="ws-sec-head"><h2 class="ws-sec-title">배송 · 교환 · 환불</h2></div>
       <div class="policy-body">
         <div class="doc-table-wrap">
           <table class="doc-table">
@@ -170,6 +280,12 @@
 
   </div>
 </main>
+
+<!-- 모바일 하단 고정 바 (오픈 전: 인스타 알림 / 오픈 후: 숨김) -->
+<div class="ws-bar" data-ws-bar>
+  <span>곧 오픈해요</span>
+  <a href="https://instagram.com/team_yuz_" target="_blank" rel="noopener">인스타그램에서 알림 받기</a>
+</div>
 
 <!-- ===== FOOTER ===== -->
 <footer id="footer">
@@ -200,13 +316,42 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="../goods-order.js?v=20261210b"></script>
+<script src="../goods-order.js?v=20261210c"></script>
 <script>
-document.querySelectorAll('.goods-thumb').forEach(b=>b.addEventListener('click',()=>{
-  const main=b.closest('.goods-gallery').querySelector('.wg-main');
-  main.src=b.dataset.src; main.alt=b.dataset.label;
-  b.parentElement.querySelectorAll('.goods-thumb').forEach(x=>x.classList.toggle('active',x===b));
-}));
+(function(){
+  // 색상 미리 보기
+  document.querySelectorAll('.ws-sw:not(.is-static)').forEach(function(b){
+    b.addEventListener('click',function(){
+      var card=b.closest('.ws-card'), m=card.querySelector('.ws-media');
+      m.style.setProperty('--g',b.dataset.g); m.style.setProperty('--gi',b.dataset.gi);
+      card.querySelectorAll('.ws-sw').forEach(function(x){x.classList.toggle('is-on',x===b);x.setAttribute('aria-checked',x===b);});
+      card.querySelector('.ws-sw-name').textContent=b.getAttribute('aria-label');
+    });
+  });
+  // 카드에서 고른 색상을 주문서에 미리 선택
+  document.querySelectorAll('.ws-card [data-order]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var on=b.closest('.ws-card').querySelector('.ws-sw.is-on:not(.is-static)'); if(!on) return;
+      var c=on.getAttribute('aria-label');
+      setTimeout(function(){
+        document.querySelectorAll('#orderOpts select[data-opt="색상"]').forEach(function(sel){ sel.value=c; sel.dispatchEvent(new Event('change')); });
+      },0);
+    });
+  });
+  // 분류 탭
+  var tabs=document.querySelectorAll('[data-ws-filter]');
+  tabs.forEach(function(t){
+    t.addEventListener('click',function(){
+      var f=t.dataset.wsFilter;
+      tabs.forEach(function(x){x.classList.toggle('is-on',x===t);});
+      document.querySelectorAll('.ws-card').forEach(function(c){c.hidden=!(f==='all'||c.dataset.wsCat===f);});
+    });
+  });
+  // 오픈 상태 문구
+  var isOpen=(typeof ORDER_OPEN!=='undefined')&&ORDER_OPEN;
+  document.body.classList.toggle('order-open',isOpen);
+  if(isOpen){ var st=document.querySelector('[data-ws-state]'); if(st) st.textContent='지금 판매 중'; }
+})();
 </script>
 </body>
 </html>
