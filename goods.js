@@ -50,8 +50,8 @@ const GOODS = {
   bag: {
     openAt:  new Date('2026-11-05T19:00:00+09:00'),
     closeAt: null,          // 마감일 없음 — 재고 소진 시까지
-    soldOut: false,         // 2026-11 완판 → 2026-12 재오픈 (주문 확인 후 제작)
-    // 페이앱 결제 링크 (상품가 19,000원 · 배송비 3,500원 수량 무관) — 상세페이지는 goods-order.js 주문서를 거쳐 결제
+    soldOut: true,          // 2026-11 완판 — 2차 판매 오픈 시 false 로 되돌리고 openAt 변경
+    // 페이앱 결제 링크 (상품가 18,000원 · 배송비 4,000원 수량 무관 · 수량은 결제창 금액 드롭다운)
     orderUrl: 'https://www.payapp.kr/L/z4n2ZD',
     // 결제창을 열기 전에 받는 분 성함·주소 입력 안내 모달(#payConfirm)을 먼저 띄움
     confirmBeforePay: true,
