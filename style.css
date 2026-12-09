@@ -2550,3 +2550,84 @@ h1, h2, h3, h4, .section-desc { word-break: keep-all; }
 }
 #navLinks .nav-cta { background: var(--sky-dark); color: var(--white); }
 #navLinks .nav-cta:hover { background: var(--navy); }
+
+/* ===== 겨울 굿즈 페이지 (2026-12) ===== */
+.wg-intro { text-align: center; margin-bottom: 40px; }
+.wg-title { font-size: 1.8rem; color: var(--navy); margin: 10px 0 8px; }
+.wg-lead { color: var(--text-mid); font-size: .95rem; line-height: 1.7; word-break: keep-all; }
+.wg-lead strong { color: var(--sky-dark); }
+.wg-steps { list-style: none; display: flex; justify-content: center; gap: 10px; margin: 22px 0 18px; padding: 0; flex-wrap: wrap; }
+.wg-steps li { flex: 1 1 0; max-width: 200px; min-width: 0; background: var(--sky-bg); border: 1px solid var(--border); border-radius: 12px; padding: 12px 10px; font-size: .9rem; font-weight: 700; color: var(--navy); line-height: 1.5; }
+.wg-steps li span { display: inline-flex; width: 22px; height: 22px; border-radius: 50%; background: var(--sky); color: #fff; align-items: center; justify-content: center; font-size: .78rem; margin-bottom: 4px; }
+.wg-steps small { font-weight: 400; color: var(--text-mid); font-size: .78rem; }
+.wg-jump { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.wg-jump a { padding: 6px 14px; border: 1px solid var(--border); border-radius: 20px; font-size: .85rem; color: var(--sky-dark); text-decoration: none; }
+.wg-jump a:hover { border-color: var(--sky); }
+.wg-item { padding: 36px 0; border-top: 1px solid var(--border); scroll-margin-top: 80px; }
+.wg-media { aspect-ratio: 5 / 6; overflow: hidden; border-radius: 14px; background: var(--sky-bg); }
+.wg-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.wg-ph { height: 100%; display: flex; align-items: center; justify-content: center; text-align: center; color: var(--text-light); font-size: .95rem; background: linear-gradient(160deg, #2c4f8c, #1A3A5C); color: #dfe9f7; }
+.wg-item .price-table { margin-top: 14px; }
+.wg-item .goods-actions { margin-top: 16px; }
+.wg-sets { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.wg-set { border: 1px solid var(--border); border-radius: 14px; padding: 18px; background: #fff; }
+.wg-set strong { color: var(--navy); }
+.wg-set p { font-size: .84rem; color: var(--text-mid); margin: 4px 0 8px; }
+.wg-set .btn { width: 100%; justify-content: center; margin-top: 8px; }
+.wg-refund { margin-top: 14px; font-size: .88rem; color: var(--text-mid); text-align: center; word-break: keep-all; }
+.wg-refund strong { color: var(--sky-dark); }
+
+/* ===== 굿즈 주문서 모달 ===== */
+.order-modal { position: fixed; inset: 0; z-index: 9600; display: flex; align-items: center; justify-content: center; padding: 12px; }
+.order-modal[hidden] { display: none; }
+.order-bg { position: absolute; inset: 0; background: var(--navy); opacity: .62; }
+.order-box { position: relative; width: 100%; max-width: 440px; max-height: calc(100vh - 24px); overflow-y: auto; background: #fff; color: var(--text-dark); border-radius: 18px; padding: 24px 22px 20px; border-top: 4px solid var(--sky); }
+.order-title { font-size: 1.1rem; font-weight: 700; color: var(--navy); text-align: center; margin-bottom: 4px; }
+.order-product { text-align: center; font-size: .88rem; color: var(--sky-dark); font-weight: 700; margin-bottom: 14px; }
+.order-sub { font-size: .92rem; color: var(--navy); margin: 16px 0 8px; padding-top: 12px; border-top: 1px dashed var(--border); }
+.order-sub span { font-size: .75rem; color: #d14343; font-weight: 700; margin-left: 4px; }
+.order-field { margin-bottom: 10px; }
+.order-field label { display: block; font-size: .82rem; font-weight: 700; color: var(--text-dark); margin-bottom: 4px; }
+.order-field input, .order-field select { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px; font-size: 16px; font-family: inherit; background: #fff; color: var(--text-dark); }
+.order-field input:focus, .order-field select:focus { outline: 2px solid var(--sky); border-color: var(--sky); }
+.order-field input[readonly] { background: var(--off-white); cursor: pointer; }
+.order-field input::placeholder { color: #8a9bb0; opacity: 1; }
+.order-field input + input, .order-addr-row + input { margin-top: 6px; }
+.order-addr-row { display: flex; gap: 6px; }
+.order-addr-row input { flex: 1; }
+.order-addr-btn { flex: none; padding: 0 14px; border-radius: 10px; border: none; background: var(--navy); color: #fff; font-weight: 700; font-size: .85rem; cursor: pointer; font-family: inherit; }
+.order-postcode { height: 420px; margin-top: 6px; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.order-hint { font-size: .75rem; color: var(--text-light); margin-top: 4px; }
+.order-opt { background: var(--sky-bg); border-radius: 10px; padding: 10px 12px 2px; margin-bottom: 8px; }
+.order-opt-head { font-size: .78rem; font-weight: 700; color: var(--sky-dark); margin-bottom: 6px; }
+.order-agree { display: flex; gap: 8px; align-items: flex-start; font-size: .8rem; color: var(--text-mid); line-height: 1.55; margin: 10px 0; cursor: pointer; word-break: keep-all; }
+.order-agree input { margin-top: 3px; width: 17px; height: 17px; flex: none; }
+.order-agree a { color: var(--sky-dark); }
+.order-error { min-height: 1.2em; font-size: .84rem; font-weight: 700; color: #d14343; margin: 6px 0; }
+.order-total { display: flex; justify-content: space-between; align-items: baseline; padding: 10px 0; border-top: 1px solid var(--border); margin-bottom: 10px; }
+.order-total span { font-size: .85rem; color: var(--text-mid); }
+.order-total strong { color: var(--navy); font-size: 1.05rem; }
+.order-actions { display: flex; flex-direction: column; gap: 8px; }
+.order-go { width: 100%; justify-content: center; }
+.order-close { width: 100%; padding: 11px; border-radius: 24px; background: none; border: 1px solid var(--border); color: var(--text-mid); font-size: .88rem; font-weight: 600; cursor: pointer; font-family: inherit; }
+.order-code { text-align: center; font-size: .9rem; margin: 6px 0 12px; }
+.order-code strong { color: var(--sky-dark); letter-spacing: .03em; }
+.order-lead { font-size: .86rem; color: var(--text-mid); margin-bottom: 8px; }
+.order-steps { list-style: none; padding: 0; margin: 0 0 12px; }
+.order-steps li { display: flex; gap: 8px; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: .88rem; }
+.order-steps li > span { color: var(--sky-dark); font-weight: 700; }
+.order-steps li > div { flex: 1; min-width: 0; }
+.order-steps pre { white-space: pre-wrap; word-break: break-all; font-family: inherit; background: var(--sky-bg); border-radius: 8px; padding: 8px 10px; margin: 6px 0; font-size: .84rem; }
+.order-copy { padding: 6px 12px; border-radius: 16px; border: 1px solid var(--sky); background: #fff; color: var(--sky-dark); font-size: .78rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+.order-warn { font-size: .78rem; color: var(--text-light); margin-bottom: 12px; }
+
+/* ===== 메인 굿즈샵 · 겨울 굿즈 카드 ===== */
+.goods-winter { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; align-items: center; border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin-bottom: 36px; background: var(--sky-bg); text-decoration: none; color: inherit; }
+.gw-imgs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.gw-imgs img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 12px; display: block; }
+.gw-text .gso-title { margin: 8px 0 10px; }
+.gw-list { list-style: none; padding: 0; margin: 0 0 10px; }
+.gw-list li { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed var(--border); font-size: .92rem; }
+.gw-list strong { color: var(--navy); }
+.gw-note { font-size: .8rem; color: var(--text-mid); margin-bottom: 12px; word-break: keep-all; }
+@media (max-width: 760px) { .goods-winter { grid-template-columns: 1fr; padding: 14px; } }
