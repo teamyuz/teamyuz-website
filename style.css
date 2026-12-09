@@ -2643,3 +2643,4 @@ h1, h2, h3, h4, .section-desc { word-break: keep-all; }
 .wg-open-soon a { color: var(--sky-light); }
 .btn.is-soon, .btn.is-soon:hover { background: var(--text-light); border-color: var(--text-light); cursor: not-allowed; opacity: .85; transform: none; }
 .goods-winter .gso-title { color: var(--navy); }
+.gw-imgs { grid-template-columns: 1fr; max-width: 340px; }

@@ -45,6 +45,12 @@ const ORDER_PRODUCTS = {
     opts: { '집업 색상': ['블랙', '모쿠그레이', '다크브라운'], '집업 사이즈': SIZES },
     soldOut: { '블랙': ['M', 'L'] }
   },
+  sweatSet: {
+    name: '후드집업 + 맨투맨 세트', fixed: 90500, max: 1,
+    url: 'https://www.payapp.kr/L/z4pIaC',
+    opts: { '집업 색상': ['블랙', '모쿠그레이', '다크브라운'], '집업 사이즈': SIZES, '맨투맨 색상': ['네이비', '모쿠그레이'], '맨투맨 사이즈': SIZES },
+    soldOut: { '블랙': ['M', 'L'] }
+  },
   diarySet: {
     name: '다이어리 세트 (위클리 + 먼슬리)', fixed: 49500, max: 1,
     url: 'https://www.payapp.kr/L/z4pI76'
