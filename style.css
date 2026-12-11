@@ -2857,3 +2857,27 @@ h1, h2, h3, h4, .section-desc { word-break: keep-all; }
 .ws-mini .ws-media { background: linear-gradient(160deg, #F3F6F9, #DCE6EF); }
 .shop-winter-cta { background: #fff; border-color: #fff; color: var(--text-dark); box-shadow: none; }
 .shop-winter-cta:hover { background: var(--sky-light); border-color: var(--sky-light); color: var(--text-dark); }
+
+/* 겨울 굿즈 — 상품 사진 갤러리 */
+.ws-gal { display: block; }
+.ws-gal-track {
+  display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+}
+.ws-gal-track::-webkit-scrollbar { display: none; }
+.ws-gal-track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
+.ws-gal-count {
+  position: absolute; right: 10px; bottom: 10px; font-size: .72rem; font-weight: 700;
+  padding: 3px 8px; border-radius: 999px; background: rgba(26,35,50,.6); color: #fff; pointer-events: none;
+}
+.ws-gal-btn {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; border-radius: 50%;
+  background: rgba(255,255,255,.88); color: var(--text-dark); font-size: 1.3rem; line-height: 1; cursor: pointer;
+  box-shadow: 0 2px 8px rgba(26,35,50,.15); display: none;
+}
+.ws-gal-prev { left: 8px; } .ws-gal-next { right: 8px; }
+@media (hover: hover) {
+  .ws-gal-btn { display: grid; place-items: center; opacity: 0; transition: opacity .2s; }
+  .ws-gal:hover .ws-gal-btn, .ws-gal-btn:focus-visible { opacity: 1; }
+}
+.ws-mini .ws-media--photo img { width: 100%; height: 100%; object-fit: cover; }
