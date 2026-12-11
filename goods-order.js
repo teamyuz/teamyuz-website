@@ -21,7 +21,7 @@ const ORDER_PRODUCTS = {
     name: 'TEAM YUZ 로고 기모 후드집업', unit: 48000, max: 3,
     url: 'https://www.payapp.kr/L/z4pI1F',
     opts: { '색상': ['블랙', '모쿠그레이', '다크브라운'], '사이즈': SIZES },
-    soldOut: { '블랙': ['M', 'L'] }
+    soldOut: { '블랙': ['M', 'L'], '모쿠그레이': ['L'] }
   },
   sweat: {
     name: 'TEAM YUZ 로고 기모 맨투맨', unit: 39000, max: 3,
@@ -44,13 +44,13 @@ const ORDER_PRODUCTS = {
     name: '후드집업 + 짐색 세트', fixed: 70500, max: 1,
     url: 'https://www.payapp.kr/L/z4pI68',
     opts: { '집업 색상': ['블랙', '모쿠그레이', '다크브라운'], '집업 사이즈': SIZES },
-    soldOut: { '블랙': ['M', 'L'] }
+    soldOut: { '블랙': ['M', 'L'], '모쿠그레이': ['L'] }
   },
   sweatSet: {
     name: '후드집업 + 맨투맨 세트', fixed: 90500, max: 1,
     url: 'https://www.payapp.kr/L/z4pIaC',
     opts: { '집업 색상': ['블랙', '모쿠그레이', '다크브라운'], '집업 사이즈': SIZES, '맨투맨 색상': ['네이비', '모쿠그레이'], '맨투맨 사이즈': SIZES },
-    soldOut: { '블랙': ['M', 'L'] }
+    soldOut: { '블랙': ['M', 'L'], '모쿠그레이': ['L'] }
   },
   diarySet: {
     name: '다이어리 세트 (위클리 + 먼슬리)', fixed: 49500, max: 1,
