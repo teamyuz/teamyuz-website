@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../style.css?v=20261211a" />
+  <link rel="stylesheet" href="../style.css?v=20261211b" />
 </head>
 <body class="ws-page">
 
@@ -64,6 +64,12 @@
 
 <main class="sub-main ws">
   <div class="container">
+
+    <!-- ===== 맨투맨 단체 사진 (data-reveal-at 시각부터 보임) ===== -->
+    <figure class="ws-photo" data-reveal-at="2026-12-11T17:00:00+09:00" hidden>
+      <img src="../images/goods/sweat-group.jpg" alt="팀 유즈 멤버들이 로고 기모 맨투맨 네이비 · 모쿠그레이를 입은 단체 사진" width="1200" height="1800" loading="lazy" />
+      <figcaption>로고 기모 맨투맨 · 네이비 / 모쿠그레이</figcaption>
+    </figure>
 
     <!-- ===== 상단 요약 ===== -->
     <header class="ws-hero">
@@ -357,6 +363,12 @@
       document.querySelectorAll('.ws-card').forEach(function(c){c.hidden=!(f==='all'||c.dataset.wsCat===f);});
     });
   });
+  // 맨투맨 단체 사진 — 공개 시각이 되면 보이기
+  var ph=document.querySelector('[data-reveal-at]');
+  if(ph){
+    var wait=new Date(ph.dataset.revealAt)-Date.now();
+    if(wait<=0) ph.hidden=false; else setTimeout(function(){ ph.hidden=false; },wait);
+  }
   // 오픈 상태 문구
   var isOpen=(typeof ORDER_OPEN!=='undefined')&&ORDER_OPEN;
   document.body.classList.toggle('order-open',isOpen);
