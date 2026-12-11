@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../style.css?v=20261211f" />
+  <link rel="stylesheet" href="../style.css?v=20261211g" />
 </head>
 <body class="ws-page">
 
@@ -273,6 +273,36 @@
       </ul>
     </section>
 
+    <!-- ===== 세탁 · 관리 ===== -->
+    <section class="ws-sec" id="care">
+      <div class="ws-sec-head">
+        <h2 class="ws-sec-title">세탁 · 관리 방법</h2>
+        <p class="ws-sec-sub">기모와 프린팅을 오래 지키는 방법이에요. 옷 안쪽 케어 라벨이 있으면 라벨을 먼저 따라 주세요.</p>
+      </div>
+      <div class="ws-care">
+        <div class="ws-care-box" data-care="wear">
+          <strong class="ws-care-title">후드집업 · 맨투맨</strong>
+          <ul>
+            <li><b>뒤집어서</b> 지퍼를 잠그고 세탁망에 넣어 주세요.</li>
+            <li><b>30℃ 이하 찬물</b>에 중성세제로, 울 · 섬세 코스를 권해요.</li>
+            <li>네이비 · 블랙 · 다크브라운은 <b>처음 1~2번은 따로</b> 빨아 주세요.</li>
+            <li><b>표백제 · 섬유유연제는 쓰지 마세요.</b> 기모가 뭉치거나 색이 빠질 수 있어요.</li>
+            <li><b>건조기는 피해 주세요.</b> 옷이 줄거나 프린팅이 갈라질 수 있어요.</li>
+            <li>그늘에서 <b>평평하게 펴서</b> 말리면 늘어짐이 적어요.</li>
+            <li>다림질은 뒤집어서 낮은 온도로, <b>프린팅 위는 피해</b> 주세요.</li>
+          </ul>
+        </div>
+        <div class="ws-care-box" data-care="diary">
+          <strong class="ws-care-title">2027 다이어리</strong>
+          <ul>
+            <li>물기와 직사광선을 피해 보관해 주세요.</li>
+            <li>표지가 젖거나 더러워지면 <b>마른 천으로 가볍게</b> 닦아 주세요.</li>
+            <li>밴드를 너무 세게 당기면 늘어날 수 있어요.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== 배송 · 교환 · 환불 ===== -->
     <section class="ws-sec">
       <div class="ws-sec-head"><h2 class="ws-sec-title">배송 · 교환 · 환불</h2></div>
@@ -413,7 +443,7 @@
     '<button type="button" class="ws-view-nav ws-view-prev" aria-label="이전 사진">‹</button><button type="button" class="ws-view-nav ws-view-next" aria-label="다음 사진">›</button></div>'+
     '<div class="ws-view-thumbs"></div>'+
     '<div class="ws-view-info"><h2 class="ws-view-name" id="wsViewName"></h2><p class="ws-view-price"></p><p class="ws-view-cap"></p><ul class="ws-view-meta"></ul>'+
-    '<button type="button" class="btn btn-primary ws-view-buy">이 상품 주문하기</button></div></div>';
+    '<div class="ws-view-care"></div><button type="button" class="btn btn-primary ws-view-buy">이 상품 주문하기</button></div></div>';
   document.body.appendChild(vw);
   var vTrack=vw.querySelector('.ws-view-track'), vThumbs=vw.querySelector('.ws-view-thumbs'), vCount=vw.querySelector('.ws-view-count'), vCard=null, vImgs=[], vCur=0, vLast=null;
   function vGo(i,smooth){ i=Math.max(0,Math.min(vImgs.length-1,i)); vTrack.scrollTo({left:vTrack.clientWidth*i,behavior:smooth===false?'auto':'smooth'}); }
@@ -433,6 +463,8 @@
     vw.querySelector('.ws-view-price').innerHTML=card.querySelector('.ws-price').innerHTML;
     vw.querySelector('.ws-view-meta').innerHTML=card.querySelector('.ws-meta').innerHTML;
     var buy=card.querySelector('.ws-buy'); vw.querySelector('.ws-view-buy').hidden=!buy;
+    var cat=card.dataset.wsCat, care=document.querySelector('.ws-care-box[data-care="'+(cat==='wear'?'wear':cat==='diary'?'diary':'')+'"]');
+    vw.querySelector('.ws-view-care').innerHTML=care?'<details><summary>세탁 · 관리 방법</summary>'+care.querySelector('ul').outerHTML+'</details>':'';
     vw.classList.toggle('is-single',vImgs.length<2);
     vw.hidden=false; document.body.classList.add('ws-view-on');
     vCur=-1; requestAnimationFrame(function(){ vGo(start||0,false); vMark(start||0); });

@@ -2955,3 +2955,15 @@ body.ws-view-on { overflow: hidden; }
   .ws-view-info { grid-column: 2; padding: 16px 24px 24px; }
   .ws-view-nav { display: grid; place-items: center; }
 }
+/* 세탁 · 관리 */
+.ws-care { display: grid; gap: 12px; }
+.ws-care-box { padding: 18px 18px 16px; border-radius: 18px; background: var(--sky-bg); }
+.ws-care-title { display: block; font-size: 1rem; font-weight: 800; color: var(--text-dark); margin-bottom: 8px; }
+.ws-care-box ul, .ws-view-care ul { list-style: none; padding: 0; margin: 0; font-size: .9rem; color: var(--text-mid); line-height: 1.75; word-break: keep-all; }
+.ws-care-box li, .ws-view-care li { position: relative; padding-left: 14px; }
+.ws-care-box li::before, .ws-view-care li::before { content: ''; position: absolute; left: 2px; top: .72em; width: 5px; height: 5px; border-radius: 50%; background: var(--sky-dark); }
+.ws-care-box b, .ws-view-care b { color: var(--text-dark); font-weight: 700; }
+.ws-view-care details { margin: 0 0 14px; border: 1px solid #E3E8EE; border-radius: 14px; padding: 0 14px; }
+.ws-view-care summary { padding: 13px 0; font-weight: 700; font-size: .92rem; color: var(--text-dark); cursor: pointer; }
+.ws-view-care details[open] { padding-bottom: 12px; }
+@media (min-width: 768px) { .ws-care { grid-template-columns: 1.4fr 1fr; } }
