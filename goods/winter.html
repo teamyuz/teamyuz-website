@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;600;700&family=Noto+Sans+KR:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="../style.css?v=20261211d" />
+  <link rel="stylesheet" href="../style.css?v=20261211e" />
 </head>
 <body class="ws-page">
 
@@ -95,9 +95,9 @@
 
     <!-- ===== 카테고리 ===== -->
     <nav class="ws-tabs" aria-label="상품 분류">
-      <button type="button" class="ws-tab is-on" data-ws-filter="all">전체 <span>5</span></button>
+      <button type="button" class="ws-tab is-on" data-ws-filter="all">전체 <span>4</span></button>
       <button type="button" class="ws-tab" data-ws-filter="wear">의류 <span>2</span></button>
-      <button type="button" class="ws-tab" data-ws-filter="diary">다이어리 <span>2</span></button>
+      <button type="button" class="ws-tab" data-ws-filter="diary">다이어리 <span>1</span></button>
       <button type="button" class="ws-tab" data-ws-filter="bag">짐색 <span>1</span></button>
       <a class="ws-tab" href="#sets">세트 <span>3</span></a>
     </nav>
@@ -153,37 +153,29 @@
         </div>
       </article>
 
-      <article class="ws-card" id="weekly" data-ws-cat="diary">
+      <article class="ws-card" id="diary" data-ws-cat="diary">
+        <span id="weekly" class="ws-anchor"></span><span id="monthly" class="ws-anchor"></span>
         <div class="ws-media ws-media--photo ws-gal">
-          <div class="ws-gal-track"><img src="../images/goods/winter/p-weekly-front.jpg" alt="밀키블루 2027 다이어리 앞표지" loading="lazy" /><img src="../images/goods/winter/p-weekly-back.jpg" alt="밀키블루 다이어리 뒷표지" loading="lazy" /><img src="../images/goods/winter/diary.jpg" alt="2027 TEAM YUZ 다이어리 두 권 — 클래식 블루와 밀키블루 표지" loading="lazy" /><img src="../images/goods/winter/sweat-grey.jpg" alt="2027 다이어리 두 권을 들고 있는 사진" loading="lazy" /></div>
-          <span class="ws-tag">NEW</span><span class="ws-gal-count">1 / 4</span>
+          <div class="ws-gal-track"><img src="../images/goods/winter/p-weekly-front.jpg" alt="밀키블루 2027 다이어리 앞표지" data-color="밀키블루" loading="lazy" /><img src="../images/goods/winter/p-weekly-back.jpg" alt="밀키블루 다이어리 뒷표지" data-color="밀키블루" loading="lazy" /><img src="../images/goods/winter/p-monthly-front.jpg" alt="클래식 블루 2027 다이어리 앞표지" data-color="클래식 블루" loading="lazy" /><img src="../images/goods/winter/p-monthly-back.jpg" alt="클래식 블루 다이어리 뒷표지" data-color="클래식 블루" loading="lazy" /><img src="../images/goods/winter/diary.jpg" alt="2027 TEAM YUZ 다이어리 두 권 — 클래식 블루와 밀키블루 표지" loading="lazy" /><img src="../images/goods/winter/sweat-grey.jpg" alt="2027 다이어리 두 권을 들고 있는 사진" loading="lazy" /></div>
+          <span class="ws-tag">NEW</span><span class="ws-gal-count">1 / 6</span>
         </div>
         <div class="ws-body">
-          <h2 class="ws-name">2027 위클리 다이어리</h2>
-          <p class="ws-price">24,000<span>원</span></p>
-          <div class="ws-swatches"><span class="ws-sw is-on is-static" style="--c:#A9C4DE"></span><span class="ws-sw-name">밀키블루</span></div>
+          <h2 class="ws-name">2027 다이어리</h2>
+          <p class="ws-price" data-diary-price>24,000<span>원</span></p>
+          <div class="ws-kind" role="radiogroup" aria-label="속지 종류">
+            <button type="button" class="ws-kind-btn is-on" role="radio" aria-checked="true" data-kind="weekly" data-price="24,000">위클리<small>한 주씩</small></button>
+            <button type="button" class="ws-kind-btn" role="radio" aria-checked="false" data-kind="monthly" data-price="22,000">먼슬리<small>한 달씩</small></button>
+          </div>
+          <div class="ws-swatches" role="radiogroup" aria-label="표지 색상">
+            <button type="button" class="ws-sw is-on" style="--c:#A9C4DE" aria-label="밀키블루"></button>
+            <button type="button" class="ws-sw" style="--c:#0F4C81" aria-label="클래식 블루"></button>
+            <span class="ws-sw-name">밀키블루</span>
+          </div>
           <ul class="ws-meta">
-            <li>한 주씩 쓰는 주간 다이어리</li>
+            <li>속지 · 표지 색상 따로 골라요</li>
             <li>하드커버 · 밴드 고정</li>
           </ul>
           <button type="button" class="btn btn-primary ws-buy" data-order="weekly">주문하기</button>
-        </div>
-      </article>
-
-      <article class="ws-card" id="monthly" data-ws-cat="diary">
-        <div class="ws-media ws-media--photo ws-gal">
-          <div class="ws-gal-track"><img src="../images/goods/winter/p-monthly-front.jpg" alt="클래식 블루 2027 다이어리 앞표지" loading="lazy" /><img src="../images/goods/winter/p-monthly-back.jpg" alt="클래식 블루 다이어리 뒷표지" loading="lazy" /><img src="../images/goods/winter/diary.jpg" alt="2027 TEAM YUZ 다이어리 두 권 — 클래식 블루와 밀키블루 표지" loading="lazy" /><img src="../images/goods/winter/sweat-grey.jpg" alt="2027 다이어리 두 권을 들고 있는 사진" loading="lazy" /></div>
-          <span class="ws-tag">NEW</span><span class="ws-gal-count">1 / 4</span>
-        </div>
-        <div class="ws-body">
-          <h2 class="ws-name">2027 먼슬리 다이어리</h2>
-          <p class="ws-price">22,000<span>원</span></p>
-          <div class="ws-swatches"><span class="ws-sw is-on is-static" style="--c:#0F4C81"></span><span class="ws-sw-name">클래식 블루</span></div>
-          <ul class="ws-meta">
-            <li>한 달씩 쓰는 월간 다이어리</li>
-            <li>yuz 2027 클래식 블루 표지</li>
-          </ul>
-          <button type="button" class="btn btn-primary ws-buy" data-order="monthly">주문하기</button>
         </div>
       </article>
 
@@ -336,7 +328,7 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="../goods-order.js?v=20261211b"></script>
+<script src="../goods-order.js?v=20261211c"></script>
 <script>
 (function(){
   // 색상 미리 보기
@@ -377,10 +369,22 @@
       var on=b.closest('.ws-card').querySelector('.ws-sw.is-on:not(.is-static)'); if(!on) return;
       var c=on.getAttribute('aria-label');
       setTimeout(function(){
-        document.querySelectorAll('#orderOpts select[data-opt="색상"]').forEach(function(sel){ sel.value=c; sel.dispatchEvent(new Event('change')); });
+        document.querySelectorAll('#orderOpts select').forEach(function(sel){
+          if([].some.call(sel.options,function(o){return o.value===c;})){ sel.value=c; sel.dispatchEvent(new Event('change')); }
+        });
       },0);
     });
   });
+  // 다이어리 속지 종류
+  document.querySelectorAll('.ws-kind-btn').forEach(function(k){
+    k.addEventListener('click',function(){
+      var card=k.closest('.ws-card');
+      card.querySelectorAll('.ws-kind-btn').forEach(function(x){x.classList.toggle('is-on',x===k);x.setAttribute('aria-checked',x===k);});
+      card.querySelector('[data-diary-price]').innerHTML=k.dataset.price+'<span>원</span>';
+      card.querySelector('.ws-buy').dataset.order=k.dataset.kind;
+    });
+  });
+  if(location.hash==='#monthly'){ var mb=document.querySelector('.ws-kind-btn[data-kind="monthly"]'); if(mb) mb.click(); }
   // 분류 탭
   var tabs=document.querySelectorAll('[data-ws-filter]');
   tabs.forEach(function(t){

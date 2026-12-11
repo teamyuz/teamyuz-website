@@ -29,12 +29,14 @@ const ORDER_PRODUCTS = {
     opts: { '색상': ['네이비', '모쿠그레이'], '사이즈': SIZES }
   },
   weekly: {
-    name: '2027 TEAM YUZ 위클리 다이어리 (밀키블루)', unit: 24000, max: 3,
-    url: 'https://www.payapp.kr/L/z4pI3D'
+    name: '2027 TEAM YUZ 위클리 다이어리', unit: 24000, max: 3,
+    url: 'https://www.payapp.kr/L/z4pI3D',
+    opts: { '표지 색상': ['밀키블루', '클래식 블루'] }
   },
   monthly: {
-    name: '2027 TEAM YUZ 먼슬리 다이어리 (클래식 블루)', unit: 22000, max: 3,
-    url: 'https://www.payapp.kr/L/z4pI5A'
+    name: '2027 TEAM YUZ 먼슬리 다이어리', unit: 22000, max: 3,
+    url: 'https://www.payapp.kr/L/z4pI5A',
+    opts: { '표지 색상': ['밀키블루', '클래식 블루'] }
   },
   bag: {
     name: 'TEAM YUZ 로고 짐색', unit: 19000, max: 5,
@@ -54,7 +56,8 @@ const ORDER_PRODUCTS = {
   },
   diarySet: {
     name: '다이어리 세트 (위클리 + 먼슬리)', fixed: 49500, max: 1,
-    url: 'https://www.payapp.kr/L/z4pI76'
+    url: 'https://www.payapp.kr/L/z4pI76',
+    opts: { '위클리 표지 색상': ['밀키블루', '클래식 블루'], '먼슬리 표지 색상': ['밀키블루', '클래식 블루'] }
   }
 };
 

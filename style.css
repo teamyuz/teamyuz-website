@@ -2887,3 +2887,15 @@ h1, h2, h3, h4, .section-desc { word-break: keep-all; }
 }
 .ws-made strong { color: #4A3410; }
 .ws-gal-track img[src*="/p-"] { background: #F1ECE6; }
+/* 다이어리 속지 선택 */
+.ws-anchor { position: absolute; scroll-margin-top: 72px; }
+.ws-card { position: relative; }
+.ws-kind { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0 4px; }
+.ws-kind-btn {
+  display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 8px 4px; min-height: 44px;
+  border: 1.5px solid #DCE3EA; border-radius: 12px; background: #fff; color: var(--text-dark);
+  font-size: .88rem; font-weight: 700; cursor: pointer; font-family: inherit;
+}
+.ws-kind-btn small { font-size: .72rem; font-weight: 500; color: var(--text-light); }
+.ws-kind-btn.is-on { border-color: var(--text-dark); background: var(--text-dark); color: #fff; }
+.ws-kind-btn.is-on small { color: rgba(255,255,255,.75); }
