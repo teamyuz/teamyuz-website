@@ -49,7 +49,7 @@ const ORDER_PRODUCTS = {
     soldOut: { '블랙': ['M', 'L'], '모쿠그레이': ['L'] }
   },
   sweatSet: {
-    name: '후드집업 + 맨투맨 세트', fixed: 90500, max: 1,
+    name: '후드집업 + 맨투맨 세트', fixed: 87500, max: 1,
     url: 'https://www.payapp.kr/L/z4pIaC',
     opts: { '집업 색상': ['블랙', '모쿠그레이', '다크브라운'], '집업 사이즈': SIZES, '맨투맨 색상': ['네이비', '모쿠그레이'], '맨투맨 사이즈': SIZES },
     soldOut: { '블랙': ['M', 'L'], '모쿠그레이': ['L'] }
