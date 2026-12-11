@@ -2967,3 +2967,4 @@ body.ws-view-on { overflow: hidden; }
 .ws-view-care summary { padding: 13px 0; font-weight: 700; font-size: .92rem; color: var(--text-dark); cursor: pointer; }
 .ws-view-care details[open] { padding-bottom: 12px; }
 @media (min-width: 768px) { .ws-care { grid-template-columns: 1.4fr 1fr; } }
+.ws-set-sale { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 10px; background: #fde8ec; color: #c2185b; font-size: .72rem; font-weight: 700; vertical-align: middle; }
