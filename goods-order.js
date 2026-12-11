@@ -11,8 +11,9 @@
 const ORDER_SB_URL = 'https://iwaeswhrysvcuopqeyia.supabase.co';
 const ORDER_SB_KEY = 'sb_publishable_AZWK-T5m0Q-dKOw4WeJ5Pw_uzyVrXA-';
 const SHIP = 3500;
-// 판매 오픈 스위치 — false 면 버튼이 '오픈 예정'으로 잠김. 오픈할 때 true 로 바꾸고 배포
-const ORDER_OPEN = false;
+// 판매 오픈 시각 — 이 시각 전에는 버튼이 '오픈 예정'으로 잠기고 타이머가 돌아감. 시각이 되면 자동으로 열림
+const ORDER_OPEN_AT = new Date('2026-12-11T19:00:00+09:00');
+const ORDER_OPEN = Date.now() >= ORDER_OPEN_AT;
 const SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL', '4XL'];
 
 const ORDER_PRODUCTS = {
@@ -323,4 +324,25 @@ function initGoodsOrderForm() {
   btns.forEach(b => b.addEventListener('click', e => { e.preventDefault(); open(b.dataset.order); }));
 }
 
+// 오픈 카운트다운 — [data-order-cd] 안의 .gcd-hours/.gcd-mins/.gcd-secs 를 채움
+// 오픈 시각이 되면 새로고침해서 주문 버튼을 엶
+function initOrderCountdown() {
+  const boxes = document.querySelectorAll('[data-order-cd]');
+  if (!boxes.length) return;
+  if (ORDER_OPEN) { boxes.forEach(b => b.hidden = true); return; }
+  const pad = n => String(n).padStart(2, '0');
+  const tick = () => {
+    const diff = ORDER_OPEN_AT - Date.now();
+    if (diff <= 0) { location.reload(); return; }
+    boxes.forEach(b => {
+      b.querySelector('.gcd-hours').textContent = pad(Math.floor(diff / 3600000));
+      b.querySelector('.gcd-mins').textContent = pad(Math.floor(diff % 3600000 / 60000));
+      b.querySelector('.gcd-secs').textContent = pad(Math.floor(diff % 60000 / 1000));
+    });
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+
 document.addEventListener('DOMContentLoaded', initGoodsOrderForm);
+document.addEventListener('DOMContentLoaded', initOrderCountdown);
