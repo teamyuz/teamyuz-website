@@ -303,8 +303,9 @@ function initGoodsOrderForm() {
         agree_custom: true, agree_privacy: true
       }).abortSignal(controller.signal);
       if (error) throw error;
-    } catch {
+    } catch (error) {
       btn.disabled = false; btn.textContent = '주문서 저장하고 결제하기';
+      if (error?.code === 'PT429') return fail('주문서가 연속으로 접수됐습니다. 이전 주문을 확인하고 2분 후 다시 시도해 주세요.');
       return fail('주문서를 저장하지 못했어요. 잠시 후 다시 시도하시거나 인스타그램 @team_yuz_ 로 알려 주세요.');
     } finally { clearTimeout(timeout); }
     btn.disabled = false; btn.textContent = '주문서 저장하고 결제하기';

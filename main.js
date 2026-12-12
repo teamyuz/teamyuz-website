@@ -288,6 +288,12 @@ function initForm() {
     const data = new FormData(form);
     const status = document.getElementById('inquiryStatus');
     if (data.get('hp_website')) return;
+    const digits = data.get('phone').replace(/[^0-9]/g, '');
+    if (digits.length < 7 || digits.length > 15) {
+      status.textContent = '지역번호를 포함한 연락처를 확인해 주세요.';
+      form.elements.phone.focus();
+      return;
+    }
     status.replaceChildren();
     for (const key of ['org', 'phone', 'message']) {
       if (!data.get(key).trim()) {
@@ -318,6 +324,12 @@ function initForm() {
           budget: data.get('budget') || null,
           message: data.get('message'),
         }).abortSignal(controller.signal);
+        if (error?.code === 'PT429') {
+          btn.disabled = false;
+          btn.textContent = '다시 보내기';
+          status.textContent = '같은 연락처로 여러 건의 문의가 접수됐습니다. 2분 뒤 다시 시도해 주세요.';
+          return;
+        }
         saved = !error;
       }
     } catch { saved = false; }
@@ -727,8 +739,10 @@ function initGuestbook() {
       form.reset();
       status.textContent = '응원 메시지를 남겼습니다.';
       loadMessages();
-    } catch {
-      status.textContent = '저장하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+    } catch (error) {
+      status.textContent = error?.code === 'PT429'
+        ? '같은 메시지가 연속으로 등록됐습니다. 2분 뒤 다시 시도해 주세요.'
+        : '저장하지 못했습니다. 잠시 후 다시 시도해 주세요.';
     } finally {
       btn.disabled = false;
       btn.textContent = '남기기';
