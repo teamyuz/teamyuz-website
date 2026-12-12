@@ -68,7 +68,7 @@ const amountOf = (p, qty) => p.fixed ? p.fixed : p.unit * qty + SHIP;
 function orderCode() {
   const d = new Date();
   const ymd = String(d.getMonth() + 1).padStart(2, '0') + String(d.getDate()).padStart(2, '0');
-  const rnd = Math.random().toString(36).slice(2, 6).toUpperCase();
+  const rnd = crypto.getRandomValues(new Uint32Array(1))[0].toString(36).padStart(7, '0').toUpperCase();
   return 'YUZ' + ymd + '-' + rnd;
 }
 
@@ -110,7 +110,7 @@ function buildModal() {
       <h3 class="order-sub">받는 분 정보 <span>모두 필수</span></h3>
       <div class="order-field">
         <label for="orderName">받는 분 성함</label>
-        <input id="orderName" autocomplete="name" placeholder="홍길동" required />
+        <input id="orderName" maxlength="100" autocomplete="name" placeholder="홍길동" required />
       </div>
       <div class="order-field">
         <label for="orderPhone">휴대폰 번호</label>
@@ -125,7 +125,7 @@ function buildModal() {
         </div>
         <input id="orderAddr" placeholder="주소 검색 버튼을 눌러 주세요" readonly required />
         <div class="order-postcode" id="orderPostcode" hidden></div>
-        <input id="orderDetail" placeholder="상세주소 (동·호수 / 단독주택이면 '단독주택')" required />
+        <input id="orderDetail" maxlength="500" placeholder="상세주소 (동·호수 / 단독주택이면 '단독주택')" required />
       </div>
 
       <label class="order-agree"><input type="checkbox" id="orderAgreeCustom" required />
@@ -207,6 +207,7 @@ function initGoodsOrderForm() {
   function open(id) {
     pid = id; cur = ORDER_PRODUCTS[id];
     if (!cur) return;
+    payUrl = null;
     lastFocus = document.activeElement;
     form.hidden = false; done.hidden = true;
     form.reset();
@@ -223,6 +224,11 @@ function initGoodsOrderForm() {
   }
 
   function close() {
+    if ($('orderSubmit').disabled) return;
+    payUrl = null;
+    form.reset();
+    ['doneAddr','donePhone','doneMemo','doneCode','doneAmount'].forEach(id => $(id).textContent = '');
+    $('orderPostcode').replaceChildren();
     modal.hidden = true;
     document.body.classList.remove('pay-confirm-open');
     if (lastFocus) lastFocus.focus();
@@ -242,7 +248,7 @@ function initGoodsOrderForm() {
   // 주소 검색 (모달 안에 펼침 — 모바일 팝업 차단 방지)
   $('orderAddrBtn').addEventListener('click', async () => {
     const box = $('orderPostcode');
-    try { await loadPostcode(); } catch { $('orderError').textContent = '주소 검색을 불러오지 못했어요. 잠시 후 다시 눌러 주세요.'; return; }
+    try { await loadPostcode(); if (!window.daum?.Postcode) throw new Error(); } catch { $('orderError').textContent = '주소 검색을 불러오지 못했어요. 잠시 후 다시 눌러 주세요.'; return; }
     box.hidden = false; box.innerHTML = '';
     new window.daum.Postcode({
       oncomplete: d => {
@@ -259,6 +265,7 @@ function initGoodsOrderForm() {
 
   form.addEventListener('submit', async e => {
     e.preventDefault();
+    if (!ORDER_OPEN || !cur || modal.hidden || form.hidden || $('orderSubmit').disabled) return;
     const err = $('orderError');
     const name = $('orderName').value.trim();
     const phone = $('orderPhone').value.trim();
@@ -269,6 +276,7 @@ function initGoodsOrderForm() {
     const sels = [...modal.querySelectorAll('.order-opt select')];
 
     const fail = (msg, el) => { err.textContent = msg; if (el) el.focus(); };
+    if (!Number.isInteger(qty) || qty < 1 || qty > cur.max) return fail("수량을 다시 선택해 주세요.");
     if (sels.some(s => !s.value)) return fail('색상과 사이즈를 모두 골라 주세요.', sels.find(s => !s.value));
     if (name.length < 2) return fail('받는 분 성함을 적어 주세요.', $('orderName'));
     if (!/^01[016789]-?\d{3,4}-?\d{4}$/.test(phone)) return fail('휴대폰 번호를 정확히 적어 주세요. (예: 010-1234-5678)', $('orderPhone'));
@@ -284,6 +292,8 @@ function initGoodsOrderForm() {
 
     const btn = $('orderSubmit');
     btn.disabled = true; btn.textContent = '저장 중…'; err.textContent = '';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
     try {
       const db = orderDb();
       if (!db) throw new Error('no db');
@@ -291,13 +301,12 @@ function initGoodsOrderForm() {
         order_code: code, product: pid, product_name: cur.name, options: options || null,
         qty, amount, name, phone, zipcode: zip, address: addr, address_detail: detail,
         agree_custom: true, agree_privacy: true
-      });
+      }).abortSignal(controller.signal);
       if (error) throw error;
-    } catch (ex) {
-      console.error('order save error', ex);
+    } catch {
       btn.disabled = false; btn.textContent = '주문서 저장하고 결제하기';
       return fail('주문서를 저장하지 못했어요. 잠시 후 다시 시도하시거나 인스타그램 @team_yuz_ 로 알려 주세요.');
-    }
+    } finally { clearTimeout(timeout); }
     btn.disabled = false; btn.textContent = '주문서 저장하고 결제하기';
 
     $('doneCode').textContent = code;

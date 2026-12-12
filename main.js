@@ -243,17 +243,26 @@ function initNav() {
 
   const toggle = document.getElementById('navToggle');
   const links  = document.getElementById('navLinks');
-  toggle.addEventListener('click', () => {
-    links.classList.toggle('open');
-    toggle.classList.toggle('open');
-    document.body.style.overflow = links.classList.contains('open') ? 'hidden' : '';
+  function setMenu(open) {
+    links.classList.toggle('open', open);
+    toggle.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? '메뉴 닫기' : '메뉴 열기');
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) links.scrollTop = 0;
+  }
+  toggle.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+  links.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  matchMedia('(max-width: 1080px)').addEventListener('change', () => {
+    if (links.classList.contains('open')) setMenu(false);
   });
-  document.querySelectorAll('.nav-links a').forEach(a => {
-    a.addEventListener('click', () => {
-      links.classList.remove('open');
-      toggle.classList.remove('open');
-      document.body.style.overflow = '';
-    });
+  document.addEventListener('keydown', e => {
+    if (!links.classList.contains('open')) return;
+    if (e.key === 'Escape') { setMenu(false); toggle.focus(); }
+    if (e.key !== 'Tab') return;
+    const last = links.querySelector('.nav-cta');
+    if (e.shiftKey && document.activeElement === toggle) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); toggle.focus(); }
   });
 }
 
@@ -277,12 +286,25 @@ function initForm() {
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const data = new FormData(form);
+    const status = document.getElementById('inquiryStatus');
+    if (data.get('hp_website')) return;
+    status.replaceChildren();
+    for (const key of ['org', 'phone', 'message']) {
+      if (!data.get(key).trim()) {
+        status.textContent = '필수 항목에 내용을 입력해 주세요.';
+        form.elements[key].focus();
+        return;
+      }
+    }
     const btn = form.querySelector('button[type="submit"]');
+    if (btn.disabled) return;
     btn.disabled = true;
     btn.textContent = '전송 중…';
 
     // 1) Supabase에 먼저 저장 — 메일 앱이 없어도 문의가 유실되지 않도록
     let saved = false;
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
     try {
       const db = getSupabase();
       if (db) {
@@ -295,13 +317,11 @@ function initForm() {
           venue: data.get('venue') || null,
           budget: data.get('budget') || null,
           message: data.get('message'),
-        });
+        }).abortSignal(controller.signal);
         saved = !error;
-        if (error) console.error('Inquiry save error:', error);
       }
-    } catch (err) {
-      console.error('Inquiry save error:', err);
-    }
+    } catch { saved = false; }
+    finally { clearTimeout(timeout); }
 
     // 2) 기존 메일 채널도 그대로 유지
     const subject = encodeURIComponent(`[팀유즈 공연문의] ${data.get('org')} - ${data.get('eventType')}`);
@@ -317,24 +337,23 @@ function initForm() {
 문의 내용:
 ${data.get('message')}`
     );
-    window.location.href = `mailto:yuzevent@naver.com?subject=${subject}&body=${body}`;
-
-    // 3) 결과 메시지 — 저장 성공 여부에 따라 정직하게 안내
+    if (!saved) {
+      const mail = document.createElement('a');
+      mail.href = 'mailto:' + ['yuzevent','naver.com'].join('@') + '?subject=' + subject + '&body=' + body;
+      mail.textContent = '이메일로 보내기';
+      btn.disabled = false;
+      btn.textContent = '다시 보내기';
+      status.append('접수 여부를 확인하지 못했습니다. 다시 시도하거나 ', mail, '를 눌러 메일 앱에서 전송해 주세요.');
+      return;
+    }
+    form.reset();
     form.style.display = 'none';
     const success = document.createElement('div');
     success.className = 'form-success visible';
-    success.innerHTML = saved
-      ? `
-      <h3>문의가 접수되었습니다</h3>
-      <p>영업일 기준 1~2일 내 답변드리겠습니다.<br>
-      긴급 문의: <a href="tel:010-6668-2436">010-6668-2436</a></p>
-    `
-      : `
-      <h3>이메일 앱이 열렸습니다</h3>
-      <p>열린 메일을 <strong>전송해주셔야 문의가 접수됩니다.</strong><br>
-      메일 앱이 열리지 않았다면 전화로 문의해주세요: <a href="tel:010-6668-2436">010-6668-2436</a></p>
-    `;
+    success.tabIndex = -1;
+    success.innerHTML = '<h3>문의가 접수되었습니다</h3><p>영업일 기준 1~2일 내 답변드리겠습니다.<br>긴급 문의 <a href="tel:010-6668-2436">010-6668-2436</a></p>';
     form.parentNode.appendChild(success);
+    success.focus();
   });
 }
 
@@ -360,6 +379,14 @@ function initReveal() {
 }
 
 // ===== PERF PHOTO MODAL =====
+function keyboardButton(el) {
+  el.tabIndex = 0;
+  if (el.tagName !== 'TR') el.setAttribute('role', 'button');
+  el.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+  });
+}
+
 function initPerfModal() {
   const overlay = document.getElementById('perfModal');
   const img     = document.getElementById('perfModalImg');
@@ -384,16 +411,20 @@ function initPerfModal() {
 
   function idx_to_num(i) { return imgs[i]; }
 
-  function open(imgNums, titleText) {
+  let trigger;
+  function open(imgNums, titleText, source) {
+    trigger = source;
     imgs = imgNums;
     title.textContent = titleText;
     overlay.classList.add('open');
     document.body.style.overflow = 'hidden';
     show(0);
+    close.focus();
   }
 
   function closeModal() {
     overlay.classList.remove('open');
+    trigger?.focus({ preventScroll: true });
     document.body.style.overflow = '';
   }
 
@@ -404,23 +435,30 @@ function initPerfModal() {
   document.addEventListener('keydown', e => {
     if (!overlay.classList.contains('open')) return;
     if (e.key === 'Escape') closeModal();
+    if (e.key === 'Tab') {
+      const last = imgs.length > 1 ? next : close;
+      if (e.shiftKey && document.activeElement === close) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); close.focus(); }
+    }
     if (e.key === 'ArrowLeft') show(idx - 1);
     if (e.key === 'ArrowRight') show(idx + 1);
   });
 
   document.querySelectorAll('.perf-table tbody tr[data-imgs]').forEach(row => {
+    keyboardButton(row);
     row.addEventListener('click', () => {
       const nums = row.dataset.imgs.split(',').map(Number);
       const t = row.dataset.title || row.cells[1]?.textContent || '';
-      open(nums, t);
+      open(nums, t, row);
     });
   });
 
   document.querySelectorAll('.gallery-item[data-imgs]').forEach(item => {
+    keyboardButton(item);
     item.addEventListener('click', () => {
       const nums = item.dataset.imgs.split(',').map(Number);
       const t = item.dataset.title || '';
-      open(nums, t);
+      open(nums, t, item);
     });
   });
 }
@@ -550,7 +588,15 @@ function initStarAnimation() {
 // ===== MEMBER FLIP (touch 대응) (15) =====
 function initMemberFlip() {
   document.querySelectorAll('.member-card').forEach(card => {
-    card.addEventListener('click', () => card.classList.toggle('flipped'));
+    keyboardButton(card);
+    function syncCard() {
+      const back = card.classList.contains('flipped');
+      card.setAttribute('aria-pressed', String(back));
+      card.querySelector('.member-front').setAttribute('aria-hidden', String(back));
+      card.querySelector('.member-back').setAttribute('aria-hidden', String(!back));
+    }
+    syncCard();
+    card.addEventListener('click', () => { card.classList.toggle('flipped'); syncCard(); });
   });
 }
 
@@ -608,7 +654,14 @@ function initGuestbook() {
   if (!form || !list) return;
 
   const db = getSupabase();
-  if (!db) return;
+  const status = document.createElement('p');
+  status.setAttribute('role', 'status');
+  form.after(status);
+  if (!db) {
+    list.textContent = '방명록에 연결하지 못했습니다. 새로고침해 주세요.';
+    form.style.display = 'none';
+    return;
+  }
 
   function esc(s) {
     return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
@@ -638,12 +691,11 @@ function initGuestbook() {
     list.innerHTML = '<div class="gb-empty">불러오는 중…</div>';
     const { data, error } = await db
       .from('guestbook')
-      .select('*')
+      .select('name,message,created_at')
       .order('created_at', { ascending: false })
       .limit(50);
     if (error) {
       list.innerHTML = '<div class="gb-empty">⚠ 메시지를 불러오지 못했어요. 잠시 후 새로고침해주세요.</div>';
-      console.error('Guestbook load error:', error);
       return;
     }
     renderEntries(data);
@@ -654,21 +706,33 @@ function initGuestbook() {
     // honeypot
     if (form.querySelector('[name="hp_website"]').value) return;
     // rate limit: 30초 쿨다운
-    const lastSubmit = parseInt(localStorage.getItem('gb_last') || '0');
+    let lastSubmit = 0;
+    try { lastSubmit = Number(localStorage.getItem('gb_last')); } catch {}
     if (Date.now() - lastSubmit < 30000) {
-      alert('잠시 후 다시 시도해주세요.');
+      status.textContent = '메시지는 30초 간격으로 남길 수 있습니다.';
       return;
     }
     const name    = document.getElementById('gbName').value.trim();
     const message = document.getElementById('gbMessage').value.trim();
     if (!name || !message) return;
     const btn = form.querySelector('button[type="submit"]');
+    if (btn.disabled) return;
     btn.disabled = true;
     btn.textContent = '저장 중…';
-    const { error } = await db.from('guestbook').insert({ name, message });
-    btn.disabled = false;
-    btn.textContent = '남기기';
-    if (!error) { localStorage.setItem('gb_last', Date.now()); form.reset(); loadMessages(); }
+    status.textContent = '';
+    try {
+      const { error } = await db.from('guestbook').insert({ name, message });
+      if (error) throw error;
+      try { localStorage.setItem('gb_last', Date.now()); } catch {}
+      form.reset();
+      status.textContent = '응원 메시지를 남겼습니다.';
+      loadMessages();
+    } catch {
+      status.textContent = '저장하지 못했습니다. 잠시 후 다시 시도해 주세요.';
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '남기기';
+    }
   });
 
   // 실시간 업데이트 — 다른 방문자가 남기면 즉시 반영
@@ -711,25 +775,38 @@ function initNaverBlogFeed() {
     .then(r => r.json())
     .then(data => {
       if (data.status !== 'ok' || !data.items?.length) throw new Error();
-      grid.innerHTML = data.items.slice(0, 3).map(item => {
-        const html = item.content || item.description || '';
-        const thumbMatch = html.match(/<img[^>]+src="([^"]+)"/);
-        const thumb = thumbMatch ? thumbMatch[1] : null;
-        const date = (item.pubDate || '').split(' ')[0].replace(/-/g, '.');
-        const desc = html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().slice(0, 120);
-        return `<a class="blog-card" href="${item.link}" target="_blank" rel="noopener">
-          <div class="blog-card-thumb">
-            ${thumb ? `<img src="${thumb}" alt="${item.title}" loading="lazy" />` : `<div class="blog-card-thumb-ph">📝</div>`}
-          </div>
-          <div class="blog-card-body">
-            <h4>${item.title}</h4>
-            <p>${desc}</p>
-            <div class="blog-card-date">${date}</div>
-          </div>
-        </a>`;
-      }).join('');
+      const posts = document.createDocumentFragment();
+      for (const item of data.items.slice(0, 3)) {
+        let url;
+        try { url = new URL(item.link); } catch { continue; }
+        if (url.protocol !== 'https:' || !['blog.naver.com','m.blog.naver.com'].includes(url.hostname)
+            || url.username || url.password || url.port) continue;
+        const html = String(item.content || item.description || '');
+        const card = document.createElement('a');
+        card.className = 'blog-card';
+        card.href = url.href;
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer';
+        card.innerHTML = '<div class="blog-card-thumb"><div class="blog-card-thumb-ph">📝</div></div><div class="blog-card-body"><h4></h4><p></p><div class="blog-card-date"></div></div>';
+        card.querySelector('h4').textContent = item.title || '공연 후기';
+        card.querySelector('p').textContent = html.replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim().slice(0,120);
+        card.querySelector('.blog-card-date').textContent = String(item.pubDate || '').split(' ')[0].replace(/-/g,'.');
+        const thumb = html.match(/<img[^>]+src=["']([^"']+)/i)?.[1] || item.thumbnail;
+        if (/^https:\/\/[\w.-]+\.pstatic\.net\//i.test(thumb)) {
+          const img = new Image();
+          img.loading = 'lazy';
+          img.alt = '';
+          img.referrerPolicy = 'no-referrer';
+          img.onerror = () => img.remove();
+          img.src = thumb.replace(/&amp;/g, '&');
+          card.firstElementChild.append(img);
+        }
+        posts.append(card);
+      }
+      if (!posts.childElementCount) throw new Error();
+      grid.replaceChildren(posts);
     })
-    .catch(() => { grid.innerHTML = '<p class="blog-loading">포스트를 불러올 수 없습니다.</p>'; });
+    .catch(() => { grid.style.display = 'none'; });
 }
 
 // ===== 긴 목록 접기 (일정 · 실적 · 레퍼토리) =====
@@ -783,9 +860,11 @@ document.addEventListener('DOMContentLoaded', () => {
   initCountdown();
   initGuestbook();
   initScrollTop();
-  initTyping();
   initCountUp();
-  initParticles();
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    initTyping();
+    initParticles();
+  }
   initStarAnimation();
   initMemberFlip();
   initEmailLinks();
