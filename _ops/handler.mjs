@@ -4,7 +4,9 @@ import { createHash, timingSafeEqual } from 'node:crypto';
 const hash = value => createHash('sha256').update(value).digest('hex');
 const same = (a, b) => !!a && !!b && timingSafeEqual(Buffer.from(hash(a)), Buffer.from(hash(b)));
 export async function handler(request, env, send = fetch) {
-  const answer = (status, text = 'Unavailable') => new Response(text, {status});
+  const cors = {'Access-Control-Allow-Origin':'https://teamyuz.com','Access-Control-Allow-Methods':'POST','Access-Control-Allow-Headers':'content-type'};
+  const answer = (status, text = 'Unavailable') => new Response(text, {status,headers:cors});
+  if (request.method==='OPTIONS') return answer(200,'OK');
   if (request.method !== 'POST') return answer(405);
   if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) return answer(503);
   async function rpc(name, args) {
@@ -15,10 +17,25 @@ export async function handler(request, env, send = fetch) {
       body: JSON.stringify(args)
     });
     if (!response.ok) throw Error('Database unavailable');
-    return name === 'yuz_pending_mail' ? response.json() : null;
+    return ['yuz_pending_mail','yuz_issue_proof'].includes(name) ? response.json() : null;
   }
   try {
     const path = new URL(request.url).pathname.split('/').pop();
+    if (path === 'verify') {
+      if (!env.TURNSTILE_SECRET) return answer(503);
+      const {action,token} = await request.json();
+      if (!['guestbook','goods_orders','inquiries'].includes(action) ||
+          typeof token !== 'string' || !token || token.length>2048) return answer(400);
+      const check = await send('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+        method:'POST',redirect:'error',signal:AbortSignal.timeout(8000),
+        body:new URLSearchParams({secret:env.TURNSTILE_SECRET,response:token})
+      });
+      if (!check.ok) return answer(503);
+      const data=await check.json();
+      if (!data.success || data.hostname!=='teamyuz.com' || data.action!==action) return answer(403);
+      const proof=await rpc('yuz_issue_proof',{p_action:action});
+      return Response.json({proof},{headers:{...cors,'Cache-Control':'no-store'}});
+    }
     if (path === 'mail') {
       if (!same(request.headers.get('x-job-key'), env.MAIL_JOB_KEY)) return answer(403);
       if (!env.RESEND_API_KEY || !env.MAIL_FROM || !env.MAIL_TO) return answer(503);

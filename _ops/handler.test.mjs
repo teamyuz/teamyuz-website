@@ -42,3 +42,15 @@ test('mail job requires secret; only acknowledge after provider acceptance',asyn
     assert.deepEqual(calls,status===200?['yuz_pending_mail','emails','yuz_mail_sent']:['yuz_pending_mail','emails']);
   }
 });
+test('require Cloudflare success, exact site and action before issuing one proof',async()=>{
+  for (const [success,hostname,action,status] of [[false,'teamyuz.com','inquiries',403],[true,'example.org','inquiries',403],[true,'teamyuz.com','guestbook',403],[true,'teamyuz.com','inquiries',200]]) {
+    let issued=0;
+    const response=await handler(new Request('https://example.invalid/verify',{method:'POST',body:JSON.stringify({action:'inquiries',token:'fixture'})}),
+      {...env,TURNSTILE_SECRET:'fixture'},async url=>{
+        if(url.includes('siteverify')) return Response.json({success,hostname,action});
+        issued++;
+        return Response.json('proof');
+      });
+    assert.equal(response.status,status);assert.equal(issued,status===200?1:0);
+  }
+});
