@@ -8,12 +8,12 @@ export async function handler(request, env, send = fetch) {
   const answer = (status, text = 'Unavailable') => new Response(text, {status,headers:cors});
   if (request.method==='OPTIONS') return answer(200,'OK');
   if (request.method !== 'POST') return answer(405);
-  if (!env.SUPABASE_URL || !env.SUPABASE_SERVICE_ROLE_KEY) return answer(503);
+  const key = env.SUPABASE_SERVICE_ROLE_KEY || JSON.parse(env.SUPABASE_SECRET_KEYS || '{}').default;
+  if (!env.SUPABASE_URL || !key) return answer(503);
   async function rpc(name, args) {
-    const key = env.SUPABASE_SERVICE_ROLE_KEY;
     const response = await send(env.SUPABASE_URL + '/rest/v1/rpc/' + name, {
       method: 'POST', redirect: 'error', signal: AbortSignal.timeout(8000),
-      headers: {apikey:key, Authorization:'Bearer '+key, 'Content-Type':'application/json'},
+      headers: {apikey:key, ...(key.startsWith('sb_secret_') ? {} : {Authorization:'Bearer '+key}), 'Content-Type':'application/json'},
       body: JSON.stringify(args)
     });
     if (!response.ok) throw Error('Database unavailable');
@@ -64,6 +64,8 @@ export async function handler(request, env, send = fetch) {
     if (!/^\d{1,32}$/.test(f.mul_no) || !/^\d{1,9}$/.test(f.price)) return answer(400);
     if (['1','8','10','16','31','32'].includes(f.pay_state)) return answer(200,'SUCCESS');
     const codes = new Set(((f.var1||'')+' '+(f.pay_memo||'')).match(/\bYUZ\d{4}-[A-Z0-9]{4,7}\b/g)||[]);
+    // A common merchant callback also covers sales outside the Team YUZ store.
+    if (!codes.size && f.pay_state==='4') return answer(200,'SUCCESS');
     const event = f.pay_state==='4' ? 'paid' : ['9','64'].includes(f.pay_state) ? 'cancelled' : 'review';
     await rpc('yuz_receipt',{tx:f.mul_no,code:codes.size===1?[...codes][0]:'',total:Number(f.price),
       mobile:(f.recvphone||'').replace(/\D/g,''),event});
